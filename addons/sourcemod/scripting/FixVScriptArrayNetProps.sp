@@ -26,11 +26,11 @@ public void OnPluginStart()
 
 	g_hPatches = new ArrayList();
 
-	ApplyPatch(gd, "IsSendPropDirectlyAddressable", true);
-	ApplyPatch(gd, "IsSendPropDirectlyAddressable_ArrayTail", false);
-	ApplyPatch(gd, "IsSendPropDirectlyAddressable_InlinedSearch", false);
-	ApplyPatch(gd, "IsSendPropDirectlyAddressable_InlinedCollect", false);
-	ApplyPatch(gd, "IsSendPropDirectlyAddressable_InlinedCollect2", false);
+	ApplyPatch(gd, "IsSendPropDirectlyAddressable", "IsSendPropDirectlyAddressable", true);
+	ApplyPatch(gd, "IsSendPropDirectlyAddressable_ArrayTail", "IsSendPropDirectlyAddressable", false);
+	ApplyPatch(gd, "IsSendPropDirectlyAddressable_InlinedSearch", "IsSendPropDirectlyAddressable_InlinedSearch", false);
+	ApplyPatch(gd, "IsSendPropDirectlyAddressable_InlinedCollect", "IsSendPropDirectlyAddressable_InlinedCollect", false);
+	ApplyPatch(gd, "IsSendPropDirectlyAddressable_InlinedCollect2", "IsSendPropDirectlyAddressable_InlinedCollect2", false);
 
 	delete gd;
 
@@ -55,9 +55,12 @@ public void OnPluginEnd()
 	delete g_hPatches;
 }
 
-void ApplyPatch(GameData gd, const char[] sName, bool bRequired)
+void ApplyPatch(GameData gd, const char[] sPatchName, const char[] sSigName, bool bRequired)
 {
-	MemoryPatch hPatch = MemoryPatch.CreateFromConf(gd, sName);
+	if (!bRequired && gd.GetMemSig(sSigName) == Address_Null)
+		return;
+
+	MemoryPatch hPatch = MemoryPatch.CreateFromConf(gd, sPatchName);
 	if (hPatch == null)
 	{
 		if (!bRequired)
@@ -65,7 +68,7 @@ void ApplyPatch(GameData gd, const char[] sName, bool bRequired)
 
 		delete gd;
 		OnPluginEnd();
-		SetFailState("Could not create MemoryPatch \"%s\" from \"%s\"", sName, GAMEDATA_FILE);
+		SetFailState("Could not create MemoryPatch \"%s\" from \"%s\"", sPatchName, GAMEDATA_FILE);
 	}
 
 	if (!hPatch.Validate())
@@ -73,7 +76,7 @@ void ApplyPatch(GameData gd, const char[] sName, bool bRequired)
 		delete hPatch;
 		delete gd;
 		OnPluginEnd();
-		SetFailState("Failed to validate MemoryPatch \"%s\" in \"%s\"", sName, GAMEDATA_FILE);
+		SetFailState("Failed to validate MemoryPatch \"%s\" in \"%s\"", sPatchName, GAMEDATA_FILE);
 	}
 
 	if (!hPatch.Enable())
@@ -81,7 +84,7 @@ void ApplyPatch(GameData gd, const char[] sName, bool bRequired)
 		delete hPatch;
 		delete gd;
 		OnPluginEnd();
-		SetFailState("Failed to enable MemoryPatch \"%s\" in \"%s\"", sName, GAMEDATA_FILE);
+		SetFailState("Failed to enable MemoryPatch \"%s\" in \"%s\"", sPatchName, GAMEDATA_FILE);
 	}
 
 	g_hPatches.Push(hPatch);
