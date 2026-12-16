@@ -9,7 +9,7 @@ public Plugin myinfo =
 {
 	name = "FixVScriptArrayNetProps",
 	author = "Rushaway",
-	description = "Restores VScript NetProps access to array send props (m_hMyWeapons, m_iAmmo...) on CS:S 11345315+",
+	description = "Restores VScript NetProps access to array send props (m_hMyWeapons, m_iAmmo...) on CS:S 11345315+ and TF2",
 	version = PLUGIN_VERSION,
 	url = "https://github.com/srcdslab/sm-plugin-FixVScriptArrayNetProps"
 };
@@ -93,11 +93,21 @@ public void OnPluginStart()
 	g_aProxyUtlVectorLength           = GetMemSigOrFail(gd, "SendProxy_UtlVectorLength");
 	g_aProxyLengthTable               = GetMemSigOrFail(gd, "SendProxy_LengthTable");
 
+	bool bHeadRipRelative = (gd.GetOffset("g_pServerClassHead_RipRelative") == 1);
 	Address aHead = gd.GetAddress("g_pServerClassHead");
 	delete gd;
 
 	if (aHead == Address_Null)
 		SetFailState("Could not find g_pServerClassHead in \"%s\"", GAMEDATA_FILE);
+
+	if (bHeadRipRelative)
+	{
+		int iDisp = LoadFromAddress(aHead, NumberType_Int32);
+		if (iDisp < 0)
+			aHead = aHead - view_as<Address>(-(4 + iDisp));
+		else
+			aHead = aHead + view_as<Address>(4 + iDisp);
+	}
 
 	g_aServerClassHead = LoadAddressFromAddress(aHead);
 	FixAllSendTables();
@@ -109,7 +119,7 @@ int GetOffsetOrFail(GameData gd, const char[] sKey)
 	if (iOffset == -1)
 	{
 		delete gd;
-		SetFailState("Could not find offset \"%s\" in \"%s\" (only linux and linux64 are supported)", sKey, GAMEDATA_FILE);
+		SetFailState("Could not find offset \"%s\" in \"%s\" (unsupported game/platform or outdated gamedata?)", sKey, GAMEDATA_FILE);
 	}
 	return iOffset;
 }
@@ -120,7 +130,7 @@ Address GetMemSigOrFail(GameData gd, const char[] sKey)
 	if (aAddress == Address_Null)
 	{
 		delete gd;
-		SetFailState("Could not find signature \"%s\" in \"%s\" (only linux and linux64 are supported)", sKey, GAMEDATA_FILE);
+		SetFailState("Could not find signature \"%s\" in \"%s\" (unsupported game/platform or outdated gamedata?)", sKey, GAMEDATA_FILE);
 	}
 	return aAddress;
 }

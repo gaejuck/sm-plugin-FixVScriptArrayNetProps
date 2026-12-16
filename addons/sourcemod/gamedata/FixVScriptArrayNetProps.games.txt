@@ -130,4 +130,189 @@
 			}
 		}
 	}
+
+	"tf"
+	{
+		"Addresses"
+		{
+			"g_pServerClassHead"
+			{
+				"linux"
+				{
+					"signature"	"g_pServerClassHead"
+				}
+				"linux64"
+				{
+					"signature"	"g_pServerClassHead"
+				}
+				"windows"
+				{
+					"signature"	"g_pServerClassHead"
+					"read"		"3"
+				}
+				"windows64"
+				{
+					"signature"	"g_pServerClassHead"
+					"offset"	"9"
+				}
+			}
+		}
+
+		"Signatures"
+		{
+			"g_pServerClassHead"
+			{
+				"library"	"server"
+				"linux"		"@g_pServerClassHead"
+				"linux64"	"@g_pServerClassHead"
+				"windows"	"\x57\x8B\x3D\x2A\x2A\x2A\x2A\x85\xFF\x75\x12\x89\x3D\x2A\x2A\x2A\x2A\xC7\x05\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x5F\xC3\x56\x8B\x77\x08"
+				"windows64"	"\x40\x57\x48\x83\xEC\x20\x48\x8B\x3D\x2A\x2A\x2A\x2A\x48\x85\xFF\x75\x1B\x48\x8D\x05\x2A\x2A\x2A\x2A\x48\x89\x3D\x2A\x2A\x2A\x2A\x48\x89\x05\x2A\x2A\x2A\x2A\x48\x83\xC4\x20\x5F\xC3"
+			}
+			"SendProxy_UtlVectorElement"
+			{
+				"library"	"server"
+				"linux"		"@_Z26SendProxy_UtlVectorElementPK8SendPropPKvS3_P8DVariantii"
+				"linux64"	"@_Z26SendProxy_UtlVectorElementPK8SendPropPKvS3_P8DVariantii"
+				"windows"	"\x55\x8B\xEC\x8B\x55\x08\x56\x57\x8B\x72\x4C\x8B\x7A\x24"
+				"windows64"	"\x40\x53\x4C\x8B\x59\x78\x49\x8B\xD8\x44\x8B\x51\x34"
+			}
+			"SendProxy_UtlVectorElement_DataTable"
+			{
+				"library"	"server"
+				"linux"		"@_Z36SendProxy_UtlVectorElement_DataTablePK8SendPropPKvS3_P20CSendProxyRecipientsi"
+				"linux64"	"@_Z36SendProxy_UtlVectorElement_DataTablePK8SendPropPKvS3_P20CSendProxyRecipientsi"
+				"windows"	"\x55\x8B\xEC\x8B\x55\x08\x56\xFF\x75\x18\x8B\x72\x4C"
+				"windows64"	"\x40\x53\x4C\x8B\x59\x78\x49\x8B\xD8\x8B\x41\x34"
+			}
+			"SendProxy_UtlVectorLength"
+			{
+				"library"	"server"
+				"linux"		"@_Z25SendProxy_UtlVectorLengthPK8SendPropPKvS3_P8DVariantii"
+				"linux64"	"@_Z25SendProxy_UtlVectorLengthPK8SendPropPKvS3_P8DVariantii"
+				"windows"	"\x55\x8B\xEC\x8B\x45\x08\x8B\x50\x4C\x8B\x45\x0C"
+				"windows64"	"\x4C\x8B\x41\x78\x49\x63\x40\x1C\x8B\x4C\x10\x10"
+			}
+			"SendProxy_LengthTable"
+			{
+				"library"	"server"
+				"linux"		"@_Z21SendProxy_LengthTablePK8SendPropPKvS3_P20CSendProxyRecipientsi"
+				"linux64"	"@_Z21SendProxy_LengthTablePK8SendPropPKvS3_P20CSendProxyRecipientsi"
+				"windows"	"\x55\x8B\xEC\x8B\x45\x08\x8B\x40\x4C\xFF\x70\x14"
+				"windows64"	"\x40\x53\x48\x83\xEC\x20\x48\x8B\x41\x78\x4C\x8B\xCA"
+			}
+		}
+
+		"Offsets"
+		{
+			"g_pServerClassHead_RipRelative"
+			{
+				"windows64"	"1"
+			}
+			"PointerSize"
+			{
+				"linux"		"4"
+				"linux64"	"8"
+				"windows"	"4"
+				"windows64"	"8"
+			}
+			"SendProp_Size"
+			{
+				"linux"		"80"
+				"linux64"	"128"
+				"windows"	"80"
+				"windows64"	"128"
+			}
+			"SendProp_m_Type"
+			{
+				"linux"		"8"
+				"linux64"	"16"
+				"windows"	"8"
+				"windows64"	"16"
+			}
+			"SendProp_m_pArrayProp"
+			{
+				"linux"		"24"
+				"linux64"	"32"
+				"windows"	"24"
+				"windows64"	"32"
+			}
+			"SendProp_m_pVarName"
+			{
+				"linux"		"48"
+				"linux64"	"72"
+				"windows"	"48"
+				"windows64"	"72"
+			}
+			"SendProp_m_Flags"
+			{
+				"linux"		"56"
+				"linux64"	"84"
+				"windows"	"56"
+				"windows64"	"84"
+			}
+			"SendProp_m_ProxyFn"
+			{
+				"linux"		"60"
+				"linux64"	"88"
+				"windows"	"60"
+				"windows64"	"88"
+			}
+			"SendProp_m_DataTableProxyFn"
+			{
+				"linux"		"64"
+				"linux64"	"96"
+				"windows"	"64"
+				"windows64"	"96"
+			}
+			"SendProp_m_pDataTable"
+			{
+				"linux"		"68"
+				"linux64"	"104"
+				"windows"	"68"
+				"windows64"	"104"
+			}
+			"SendProp_m_pExtraData"
+			{
+				"linux"		"76"
+				"linux64"	"120"
+				"windows"	"76"
+				"windows64"	"120"
+			}
+			"SendTable_m_pProps"
+			{
+				"linux"		"0"
+				"linux64"	"0"
+				"windows"	"0"
+				"windows64"	"0"
+			}
+			"SendTable_m_nProps"
+			{
+				"linux"		"4"
+				"linux64"	"8"
+				"windows"	"4"
+				"windows64"	"8"
+			}
+			"SendTable_m_pNetTableName"
+			{
+				"linux"		"8"
+				"linux64"	"16"
+				"windows"	"8"
+				"windows64"	"16"
+			}
+			"ServerClass_m_pTable"
+			{
+				"linux"		"4"
+				"linux64"	"8"
+				"windows"	"4"
+				"windows64"	"8"
+			}
+			"ServerClass_m_pNext"
+			{
+				"linux"		"8"
+				"linux64"	"16"
+				"windows"	"8"
+				"windows64"	"16"
+			}
+		}
+	}
 }

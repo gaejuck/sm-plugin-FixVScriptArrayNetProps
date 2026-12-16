@@ -1,7 +1,8 @@
 # FixVScriptArrayNetProps
 
 Restores VScript `NetProps` access to array send props (`m_hMyWeapons`, `m_iAmmo`, ...) on
-Counter-Strike: Source build 11345315 (2026-12-15) and newer, Linux servers (x86_64 and i386).
+Counter-Strike: Source build 11345315 (2026-12-15) and newer (Linux x86_64 and i386) and Team Fortress 2
+(Linux x86_64/i386 and Windows x86_64/x86).
 
 ## The problem
 
@@ -61,8 +62,6 @@ in `IsSendPropDirectlyAddressable`). The plugin then reports `cleared ... on 0 a
 
 ## Requirements
 
-- Counter-Strike: Source build 11345315 or newer
-- Linux server: x86_64 (`srcds_run_64`, `linux64` keys, tested) or i386 (`srcds_run`, `linux` keys,
-  measured on the 32-bit binaries of the same build but not tested on a server). Windows and macOS are not
-  supported (no keys).
+- Counter-Strike: Source build 11345315 or newer (Linux x86_64 `linux64` tested, i386 `linux` measured)
+- Team Fortress 2 (Linux `linux64`/`linux`, Windows `windows64`/`windows`)
 - SourceMod 1.13 (virtual addresses, `LoadAddressFromAddress`)
