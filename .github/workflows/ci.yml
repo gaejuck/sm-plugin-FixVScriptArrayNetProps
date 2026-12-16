@@ -10,13 +10,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # SourceMod 1.13 only: the plugin reads 64-bit pointers with
-          # LoadAddressFromAddress (virtual addresses, SM 1.13, alliedmodders/sourcemod#2226),
-          # which SourceMod 1.12 does not have. The gamedata has linux64 and linux (i386) keys.
-          # Pinned to 1.13.0.7427, the build our servers run (2026-11-11),
-          # not the latest 1.13 snapshot. setup-sp names it "1.13.7427".
-          - sm-version: "1.13.7427"
-            sm-label: "1.13"
+          # SourceMod 1.12 (uses SourceScramble MemPatches; see tf2-sm1.13 branch for SM 1.13).
+          - sm-version: "1.12"
+            sm-label: "1.12"
     steps:
       - uses: actions/checkout@v7
 
@@ -25,6 +21,13 @@ jobs:
         with:
           version: ${{ matrix.sm-version }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fetch SourceScramble include
+        run: |
+          set -euo pipefail
+          mkdir -p addons/sourcemod/scripting/include
+          curl -fsSL -o addons/sourcemod/scripting/include/sourcescramble.inc \
+            https://raw.githubusercontent.com/nosoop/SMExt-SourceScramble/master/scripting/include/sourcescramble.inc
 
       - name: Build sourcemod plugin
         working-directory: addons/sourcemod/scripting
@@ -85,8 +88,8 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v8
         with:
-          name: package-sm1.13
-          path: artifacts/package-sm1.13
+          name: package-sm1.12
+          path: artifacts/package-sm1.12
 
       - name: Versioning
         run: |

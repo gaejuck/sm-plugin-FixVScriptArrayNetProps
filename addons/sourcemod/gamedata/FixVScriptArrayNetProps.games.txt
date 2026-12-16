@@ -1,132 +1,120 @@
 "Games"
 {
-	"cstrike"
+	"tf"
 	{
-		"Addresses"
-		{
-			"g_pServerClassHead"
-			{
-				"linux"
-				{
-					"signature"	"g_pServerClassHead"
-				}
-				"linux64"
-				{
-					"signature"	"g_pServerClassHead"
-				}
-			}
-		}
-
 		"Signatures"
 		{
-			"g_pServerClassHead"
+			"IsSendPropDirectlyAddressable"
 			{
 				"library"	"server"
-				"linux"		"@g_pServerClassHead"
-				"linux64"	"@g_pServerClassHead"
+				"linux64"	"@_ZL29IsSendPropDirectlyAddressablePK8SendProp"
+				"linux"		"@_ZL29IsSendPropDirectlyAddressablePK8SendProp"
+				"windows64"	"\x48\x83\xEC\x28\x48\x85\xC9\x74\x2A\x48\x83\x79\x78\x00"
+				"windows"	"\x55\x8B\xEC\x8B\x45\x08\x85\xC0\x74\x2A\x83\x78\x4C\x00"
 			}
-			"SendProxy_UtlVectorElement"
+			"IsSendPropDirectlyAddressable_InlinedSearch"
 			{
 				"library"	"server"
-				"linux"		"@_Z26SendProxy_UtlVectorElementPK8SendPropPKvS3_P8DVariantii"
-				"linux64"	"@_Z26SendProxy_UtlVectorElementPK8SendPropPKvS3_P8DVariantii"
+				"windows64"	"\x83\x7A\x70\x00\x75\x2A\x48\x83\x7A\x78\x00\x75"
+				"windows"	"\x83\x7A\x48\x00\x75\x2A\x83\x7A\x4C\x00\x75"
 			}
-			"SendProxy_UtlVectorElement_DataTable"
+			"IsSendPropDirectlyAddressable_InlinedCollect"
 			{
 				"library"	"server"
-				"linux"		"@_Z36SendProxy_UtlVectorElement_DataTablePK8SendPropPKvS3_P20CSendProxyRecipientsi"
-				"linux64"	"@_Z36SendProxy_UtlVectorElement_DataTablePK8SendPropPKvS3_P20CSendProxyRecipientsi"
+				"windows64"	"\xC1\xE8\x06\xA8\x01\x0F\x85\x2A\x2A\x2A\x2A\x48\x83\x7B\x78\x00"
+				"windows"	"\x0F\x85\x2A\x2A\x2A\x2A\x83\x7E\x4C\x00\x0F\x85"
 			}
-			"SendProxy_UtlVectorLength"
+			"IsSendPropDirectlyAddressable_InlinedCollect2"
 			{
 				"library"	"server"
-				"linux"		"@_Z25SendProxy_UtlVectorLengthPK8SendPropPKvS3_P8DVariantii"
-				"linux64"	"@_Z25SendProxy_UtlVectorLengthPK8SendPropPKvS3_P8DVariantii"
-			}
-			"SendProxy_LengthTable"
-			{
-				"library"	"server"
-				"linux"		"@_Z21SendProxy_LengthTablePK8SendPropPKvS3_P20CSendProxyRecipientsi"
-				"linux64"	"@_Z21SendProxy_LengthTablePK8SendPropPKvS3_P20CSendProxyRecipientsi"
+				"windows"	"\x8B\x55\x0C\x83\x7E\x4C\x00\x0F\x85"
 			}
 		}
 
-		"Offsets"
+		"MemPatches"
 		{
-			"PointerSize"
+			"IsSendPropDirectlyAddressable"
 			{
-				"linux"		"4"
-				"linux64"	"8"
+				"signature"	"IsSendPropDirectlyAddressable"
+				"linux64"
+				{
+					"offset"	"Ah"
+					"verify"	"\x74\x2A"
+					"patch"		"\xEB\x00"
+					"preserve"	"\x00\xFF"
+				}
+				"linux"
+				{
+					"offset"	"14h"
+					"verify"	"\x74\x2A"
+					"patch"		"\xEB\x00"
+					"preserve"	"\x00\xFF"
+				}
+				"windows64"
+				{
+					"offset"	"Eh"
+					"verify"	"\x75\x2A"
+					"patch"		"\x90\x90"
+				}
+				"windows"
+				{
+					"offset"	"Eh"
+					"verify"	"\x75\x2A"
+					"patch"		"\x90\x90"
+				}
 			}
-			"SendProp_Size"
+			"IsSendPropDirectlyAddressable_ArrayTail"
 			{
-				"linux"		"80"
-				"linux64"	"128"
+				"signature"	"IsSendPropDirectlyAddressable"
+				"linux"
+				{
+					"offset"	"7Ch"
+					"verify"	"\x74\x2A"
+					"patch"		"\xEB\x00"
+					"preserve"	"\x00\xFF"
+				}
 			}
-			"SendProp_m_Type"
+			"IsSendPropDirectlyAddressable_InlinedSearch"
 			{
-				"linux"		"8"
-				"linux64"	"16"
+				"signature"	"IsSendPropDirectlyAddressable_InlinedSearch"
+				"windows64"
+				{
+					"offset"	"Bh"
+					"verify"	"\x75\x2A"
+					"patch"		"\x90\x90"
+				}
+				"windows"
+				{
+					"offset"	"Ah"
+					"verify"	"\x75\x2A"
+					"patch"		"\x90\x90"
+				}
 			}
-			"SendProp_m_pArrayProp"
+			"IsSendPropDirectlyAddressable_InlinedCollect"
 			{
-				"linux"		"24"
-				"linux64"	"32"
+				"signature"	"IsSendPropDirectlyAddressable_InlinedCollect"
+				"windows64"
+				{
+					"offset"	"10h"
+					"verify"	"\x0F\x85\x2A\x2A\x2A\x2A"
+					"patch"		"\x90\x90\x90\x90\x90\x90"
+				}
+				"windows"
+				{
+					"offset"	"Ah"
+					"verify"	"\x0F\x85\x2A\x2A\x2A\x2A"
+					"patch"		"\x90\x90\x90\x90\x90\x90"
+				}
 			}
-			"SendProp_m_pVarName"
+			"IsSendPropDirectlyAddressable_InlinedCollect2"
 			{
-				"linux"		"48"
-				"linux64"	"72"
-			}
-			"SendProp_m_Flags"
-			{
-				"linux"		"56"
-				"linux64"	"84"
-			}
-			"SendProp_m_ProxyFn"
-			{
-				"linux"		"60"
-				"linux64"	"88"
-			}
-			"SendProp_m_DataTableProxyFn"
-			{
-				"linux"		"64"
-				"linux64"	"96"
-			}
-			"SendProp_m_pDataTable"
-			{
-				"linux"		"68"
-				"linux64"	"104"
-			}
-			"SendProp_m_pExtraData"
-			{
-				"linux"		"76"
-				"linux64"	"120"
-			}
-			"SendTable_m_pProps"
-			{
-				"linux"		"0"
-				"linux64"	"0"
-			}
-			"SendTable_m_nProps"
-			{
-				"linux"		"4"
-				"linux64"	"8"
-			}
-			"SendTable_m_pNetTableName"
-			{
-				"linux"		"8"
-				"linux64"	"16"
-			}
-			"ServerClass_m_pTable"
-			{
-				"linux"		"4"
-				"linux64"	"8"
-			}
-			"ServerClass_m_pNext"
-			{
-				"linux"		"8"
-				"linux64"	"16"
+				"signature"	"IsSendPropDirectlyAddressable_InlinedCollect2"
+				"windows"
+				{
+					"offset"	"7h"
+					"verify"	"\x0F\x85\x2A\x2A\x2A\x2A"
+					"patch"		"\x90\x90\x90\x90\x90\x90"
+				}
 			}
 		}
 	}
